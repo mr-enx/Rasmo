@@ -1,0 +1,58 @@
+.ui-button {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.ui-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-button--primary {
+  background-color: var(--rasmo-color-primary);
+  color: var(--rasmo-color-surface-contrast);
+}
+
+.ui-button--primary:hover:not(:disabled) {
+  background-color: var(--rasmo-color-brand-3);
+}
+
+.ui-button--secondary {
+  background-color: var(--rasmo-color-surface-2);
+  color: var(--rasmo-color-text-1);
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background-color: var(--rasmo-color-border);
+}
+
+.ui-button--danger {
+  background-color: var(--rasmo-color-danger);
+  color: var(--rasmo-color-surface-contrast);
+}
+
+.ui-button--danger:hover:not(:disabled) {
+  background-color: var(--rasmo-color-red);
+}
+
+.ui-button--outline {
+  background-color: transparent;
+  border: 1px solid var(--rasmo-color-border);
+  color: var(--rasmo-color-text-1);
+}
+
+.ui-button--outline:hover:not(:disabled) {
+  background-color: var(--rasmo-color-surface-2);
+  border-color: var(--rasmo-color-text-muted);
+}

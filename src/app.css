@@ -1,0 +1,23 @@
+body { margin: 0; overflow: hidden }
+.rasmo-app { height: 100dvh; display: flex; flex-direction: column }
+.canvas { position: relative; flex: 1; min-height: 0 }
+.bar { display: flex; align-items: center; padding: 10px 16px; gap: 6px; border-bottom: 1px solid #e3e7ed; background: white }
+.bar .spacer { flex: 1 }
+.bar button, .bar select { color: #233454; background: #f3f6fa; border: 0; border-radius: 10px; height: 36px; font: 600 14px Vazirmatn, sans-serif; cursor: pointer; padding: 0 10px }
+.bar button { display: flex; align-items: center; gap: 7px }
+.bar select { max-width: 24vw; text-overflow: ellipsis }
+.bar button:hover { background: #e4efff }
+.bar button:disabled { opacity: .5 }
+.bar button.primary { color: white; background: #166ae9 }
+.bar svg { width: 18px }
+@media (max-width: 760px) {
+  .bar { gap: 3px; padding: 6px 4px }
+  .bar button { padding: 0 6px }
+  .bar span, .bar img { display: none }
+  .modern-toolbar-container { zoom: .73 }
+}
+@media (max-width: 480px) {
+  .modern-toolbar-container { zoom: .85 }
+  .bar select { min-width: 0 }
+}
+@media (max-width: 370px) { .modern-toolbar-container { zoom: .75 } }

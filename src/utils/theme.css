@@ -1,0 +1,574 @@
+:root {
+	color-scheme: light;
+	/* Rasmo palette (ONLY place for raw colors) */
+	--rasmo-color-bg: hsl(210, 20%, 98%);
+	--rasmo-color-surface: hsl(0, 0%, 99%);
+	--rasmo-color-surface-2: hsl(204, 16%, 94%);
+	--rasmo-color-surface-contrast: hsl(0, 0%, 100%);
+	--rasmo-color-border: hsl(0, 0%, 91%);
+	--rasmo-color-overlay: hsl(0, 0%, 0%, 20%);
+	--rasmo-color-overlay-strong: hsla(0, 0%, 0%, 0.5);
+	--rasmo-fileslist-bg: hsl(0, 0%, 100%);
+	--rasmo-fileslist-header-bg: hsl(0, 0%, 96%);
+	--rasmo-fileslist-sidebar-bg: hsl(0, 0%, 96%);
+	--rasmo-settings-sidebar-bg: #F4F4F4;
+	--rasmo-intelligence-bg: hsl(210, 20%, 98%);
+	--rasmo-intelligence-glow-1: hsla(192, 72%, 58%, 0.36);
+	--rasmo-intelligence-glow-2: hsla(198, 65%, 62%, 0.24);
+	--rasmo-intelligence-glow-3: hsla(205, 58%, 68%, 0.18);
+	--rasmo-intelligence-glow-4: hsla(186, 60%, 56%, 0.16);
+	--rasmo-intelligence-glow-blur-opacity: 0.85;
+
+	/* Grainy gradient (grainy-gradients.vercel.app) — shared by Intelligence + All Boards
+	 * Grain Factor = feTurbulence baseFrequency (noise across the section)
+	 * Chaos Factor = feTurbulence numOctaves
+	 */
+	--rasmo-grain-factor: 0.65;
+	--rasmo-chaos-factor: 3;
+	--rasmo-grain-contrast: 170%;
+	--rasmo-grain-brightness: 1000%;
+	--rasmo-grain-opacity: 0.45;
+	--rasmo-noise-size: 250px;
+
+	--rasmo-color-link: hsl(207, 90%, 54%);
+	--rasmo-color-brand: hsl(214, 71%, 50%);
+	--rasmo-color-brand-2: hsl(217, 90%, 60%);
+	--rasmo-color-brand-3: hsl(221, 83%, 53%);
+	--rasmo-color-brand-soft: hsl(213, 56%, 64%);
+	--rasmo-color-brand-deep: hsl(199, 95%, 40%);
+	--rasmo-color-purple: hsl(262, 48%, 52%);
+	--rasmo-color-amber: hsl(39, 65%, 52%);
+	--rasmo-color-green: hsl(151, 49%, 43%);
+	--rasmo-color-red: hsl(0, 74%, 56%);
+	--rasmo-color-slate: hsl(217, 20%, 56%);
+	--rasmo-color-surface-hover: hsla(209, 26%, 34%, 0.07);
+	--rasmo-color-surface-accent: hsl(210, 63%, 96%);
+	--rasmo-color-warning-soft: hsla(45, 90%, 47%, 0.07);
+	--rasmo-color-overlay-light: hsla(0, 0%, 100%, 0.6);
+	--rasmo-color-primary-soft: hsla(214, 84%, 56%, 0.2);
+	--rasmo-color-danger-soft: hsla(0, 90%, 43%, 0.2);
+
+	--rasmo-status-red: hsl(0, 84%, 60%);
+	--rasmo-status-orange: hsl(21, 90%, 53%);
+	--rasmo-status-amber: hsl(38, 92%, 50%);
+	--rasmo-status-lime: hsl(82, 78%, 45%);
+	--rasmo-status-emerald: hsl(158, 64%, 39%);
+	--rasmo-status-cyan: hsl(190, 94%, 42%);
+	--rasmo-status-blue: hsl(217, 91%, 60%);
+	--rasmo-status-indigo: hsl(239, 84%, 67%);
+	--rasmo-status-violet: hsl(262, 83%, 67%);
+	--rasmo-status-fuchsia: hsl(292, 84%, 61%);
+	--rasmo-status-rose: hsl(346, 89%, 60%);
+	--rasmo-status-slate: hsl(215, 20%, 57%);
+	--rasmo-status-zinc: hsl(240, 4%, 46%);
+	--rasmo-status-black: hsl(0, 0%, 0%);
+	--rasmo-status-white: hsl(0, 0%, 100%);
+	--rasmo-status-brown: hsl(26, 78%, 27%);
+	--rasmo-status-maroon: hsl(336, 69%, 29%);
+	--rasmo-status-forest: hsl(141, 60%, 20%);
+	--rasmo-status-navy: hsl(220, 63%, 33%);
+	--rasmo-status-purple-900: hsl(267, 67%, 35%);
+
+	--rasmo-titlebar-bg: hsl(0, 0%, 22%);
+	--rasmo-titlebar-border: hsla(0, 0%, 100%, 0.15);
+	--rasmo-titlebar-text: hsl(0, 0%, 100%);
+	--rasmo-titlebar-text-muted: hsla(0, 0%, 100%, 0.77);
+	--rasmo-titlebar-hover: hsla(0, 0%, 100%, 0.1);
+	--rasmo-titlebar-active: hsl(0, 0%, 17%);
+	--rasmo-titlebar-tab-border: hsla(0, 0%, 100%, 0.1);
+	--rasmo-titlebar-tab-hover: hsla(0, 0%, 100%, 0.05);
+	--rasmo-titlebar-tab-close-hover: hsla(0, 0%, 100%, 0.2);
+	--rasmo-titlebar-close-hover: hsl(354, 82%, 49%);
+	--rasmo-titlebar-menu-bg: hsl(0, 0%, 17%);
+	--rasmo-titlebar-menu-hover: hsl(0, 0%, 22%);
+
+	--rasmo-toast-bg: hsl(0, 0%, 12%);
+	--rasmo-toast-text: hsl(0, 0%, 100%);
+	--rasmo-toast-muted: hsl(240, 5%, 66%);
+	--rasmo-toast-circle-bg: hsl(0, 0%, 55%);
+	--rasmo-toast-close-hover: hsla(0, 0%, 100%, 0.1);
+	--rasmo-toast-action-bg: hsla(0, 0%, 100%, 0.2);
+	--rasmo-toast-action-border: hsla(0, 0%, 100%, 0.4);
+
+	--rasmo-color-sticky: hsl(330, 100%, 83%);
+
+	--rasmo-drop-shadow-1: drop-shadow(0 6px 14px hsla(0, 0%, 0%, 0.14));
+	--rasmo-text-shadow-1: 0 1px 2px hsla(0, 0%, 0%, 0.3);
+	--rasmo-shadow-menu: 0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
+	--rasmo-shadow-thumb: 0 1px 2px hsla(0, 0%, 0%, 0.2);
+
+	--rasmo-login-bg-1: hsl(0, 0%, 94%);
+	--rasmo-login-bg-2: hsl(210, 27%, 95%);
+	--rasmo-login-bg-3: hsl(43, 35%, 94%);
+	--rasmo-login-panel-1: hsl(0, 0%, 100%);
+	--rasmo-login-panel-2: hsl(206, 25%, 78%);
+	--rasmo-login-input-border: hsl(210, 19%, 89%);
+	--rasmo-login-input-focus: hsl(206, 25%, 78%);
+	--rasmo-login-input-dash: hsl(210, 24%, 84%);
+
+	--rasmo-color-text: hsl(0, 0%, 0%);
+	--rasmo-color-text-0: hsl(0, 0%, 11%);
+	--rasmo-color-text-1: hsl(0, 0%, 18%);
+	--rasmo-color-text-muted: hsl(204, 4%, 45%);
+	--rasmo-color-text-shadow: hsl(0, 0%, 100%);
+	--rasmo-color-text-highlight: hsl(52, 100%, 50%);
+	--rasmo-color-text-highlight-p3: color(display-p3 0.972 0.8205 0.05);
+
+	--rasmo-md-code-bg: hsl(210, 12%, 96%);
+	--rasmo-md-code-border: hsl(210, 12%, 88%);
+	--rasmo-md-code-text: hsl(210, 12%, 16%);
+	--rasmo-md-code-comment: hsl(210, 10%, 45%);
+	--rasmo-md-code-keyword: hsl(214, 71%, 50%);
+	--rasmo-md-code-string: hsl(151, 49%, 36%);
+	--rasmo-md-code-number: hsl(262, 48%, 48%);
+	--rasmo-md-code-title: hsl(39, 65%, 45%);
+	--rasmo-md-code-symbol: hsl(199, 95%, 40%);
+	--rasmo-md-code-inline-bg: hsl(210, 20%, 94%);
+	--rasmo-md-code-inline-text: hsl(210, 12%, 16%);
+	--rasmo-md-blockquote-bg: hsl(210, 30%, 96%);
+	--rasmo-md-blockquote-border: hsl(214, 84%, 56%);
+
+	--rasmo-color-primary: hsl(214, 84%, 56%);
+	--rasmo-color-success: hsl(123, 46%, 34%);
+	--rasmo-color-info: hsl(201, 98%, 41%);
+	--rasmo-color-warning: hsl(27, 98%, 47%);
+	--rasmo-color-danger: hsl(0, 90%, 43%);
+
+	--rasmo-shadow-1: 0px 1px 2px hsl(0, 0%, 0%, 25%), 0px 1px 3px hsl(0, 0%, 0%, 9%);
+	--rasmo-shadow-2:
+		0px 0px 2px hsl(0, 0%, 0%, 16%), 0px 2px 3px hsl(0, 0%, 0%, 24%),
+		0px 2px 6px hsl(0, 0%, 0%, 0.1), inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+	--rasmo-shadow-3:
+		0px 1px 2px hsl(0, 0%, 0%, 28%), 0px 2px 6px hsl(0, 0%, 0%, 14%),
+		inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+	--rasmo-shadow-4:
+		0px 0px 3px hsl(0, 0%, 0%, 19%), 0px 5px 4px hsl(0, 0%, 0%, 16%),
+		0px 2px 16px hsl(0, 0%, 0%, 6%), inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+
+	/* Tldraw tokens (derive from Rasmo palette) */
+	--rasmo-tl-color-snap: var(--rasmo-color-green);
+	--rasmo-tl-color-selection-fill: hsl(210, 100%, 56%, 24%);
+	--rasmo-tl-color-selection-stroke: var(--rasmo-color-primary);
+	--rasmo-tl-color-background: var(--rasmo-color-bg);
+	--rasmo-tl-color-brush-fill: hsl(0, 0%, 56%, 10.2%);
+	--rasmo-tl-color-brush-stroke: hsl(0, 0%, 56%, 25.1%);
+	--rasmo-tl-color-grid: hsl(0, 0%, 43%);
+
+	--rasmo-tl-color-low: var(--rasmo-color-surface-2);
+	--rasmo-tl-color-low-border: hsl(204, 16%, 92%);
+	--rasmo-tl-color-culled: hsl(204, 14%, 93%);
+	--rasmo-tl-color-muted-none: hsl(0, 0%, 0%, 0%);
+	--rasmo-tl-color-muted-0: hsl(0, 0%, 0%, 2%);
+	--rasmo-tl-color-muted-1: hsl(0, 0%, 0%, 10%);
+	--rasmo-tl-color-muted-2: hsl(0, 0%, 0%, 4.3%);
+	--rasmo-tl-color-hint: hsl(0, 0%, 0%, 5.5%);
+	--rasmo-tl-color-divider: var(--rasmo-color-border);
+	--rasmo-tl-color-panel: var(--rasmo-color-surface);
+	--rasmo-tl-color-panel-contrast: var(--rasmo-color-surface-contrast);
+	--rasmo-tl-color-panel-overlay: hsl(0, 0%, 100%, 82%);
+	--rasmo-tl-color-panel-transparent: hsla(0, 0%, 99%, 0%);
+	--rasmo-tl-color-selected: var(--rasmo-color-primary);
+	--rasmo-tl-color-selected-contrast: hsl(0, 0%, 100%);
+	--rasmo-tl-color-focus: hsl(219, 65%, 50%);
+	--rasmo-tl-color-tooltip: hsla(200, 14%, 4%, 1);
+
+	--rasmo-tl-color-text: var(--rasmo-color-text);
+	--rasmo-tl-color-text-0: var(--rasmo-color-text-0);
+	--rasmo-tl-color-text-1: var(--rasmo-color-text-1);
+	--rasmo-tl-color-text-3: var(--rasmo-color-text-muted);
+	--rasmo-tl-color-text-shadow: var(--rasmo-color-text-shadow);
+	--rasmo-tl-color-text-highlight: var(--rasmo-color-text-highlight);
+	--rasmo-tl-color-text-highlight-p3: var(--rasmo-color-text-highlight-p3);
+
+	--rasmo-tl-color-primary: var(--rasmo-color-primary);
+	--rasmo-tl-color-success: var(--rasmo-color-success);
+	--rasmo-tl-color-info: var(--rasmo-color-info);
+	--rasmo-tl-color-warning: var(--rasmo-color-warning);
+	--rasmo-tl-color-danger: var(--rasmo-color-danger);
+	--rasmo-tl-color-laser: hsl(0, 100%, 50%);
+
+	--rasmo-tl-shadow-1: var(--rasmo-shadow-1);
+	--rasmo-tl-shadow-2: var(--rasmo-shadow-2);
+	--rasmo-tl-shadow-3: var(--rasmo-shadow-3);
+	--rasmo-tl-shadow-4: var(--rasmo-shadow-4);
+}
+
+.tl-theme__light {
+	--tl-color-snap: var(--rasmo-tl-color-snap);
+}
+
+body {
+	background-color: var(--rasmo-color-bg);
+	color: var(--rasmo-color-text);
+}
+
+.rasmo-app img,
+.rasmo-app svg {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.rasmo-app button,
+.rasmo-app [role='button'],
+.rasmo-app .ui-icon {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.rasmo-app {
+	/* transition: opacity var(--rasmo-theme-fade-duration) ease; */
+}
+
+body.rasmo-theme-fade,
+body.rasmo-theme-fade .rasmo-app {
+	transition: background-color var(--rasmo-theme-fade-duration) ease,
+		background var(--rasmo-theme-fade-duration) ease,
+		color var(--rasmo-theme-fade-duration) ease,
+		border-color var(--rasmo-theme-fade-duration) ease,
+		outline-color var(--rasmo-theme-fade-duration) ease,
+		box-shadow var(--rasmo-theme-fade-duration) ease,
+		fill var(--rasmo-theme-fade-duration) ease,
+		stroke var(--rasmo-theme-fade-duration) ease,
+		filter var(--rasmo-theme-fade-duration) ease;
+}
+
+/* Opacity fade disabled to focus on color morph */
+/* body.rasmo-theme-fade .rasmo-app {
+	opacity: 0;
+}
+body.rasmo-theme-fade.rasmo-theme-fade--active .rasmo-app {
+	opacity: 1;
+} */
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	--rasmo-color-bg: #181818;
+	--rasmo-color-surface: #222222;
+	--rasmo-color-surface-2: #1c1c1c;
+	--rasmo-color-surface-contrast: #2e2e2e;
+	--rasmo-color-border: hsla(0, 0%, 100%, 0.12);
+	--rasmo-color-overlay: hsl(0, 0%, 0%, 50%);
+	--rasmo-color-overlay-strong: hsla(0, 0%, 0%, 0.6);
+	--rasmo-fileslist-bg: #181818;
+	--rasmo-fileslist-header-bg: #181818;
+	--rasmo-fileslist-sidebar-bg: #181818;
+	--rasmo-settings-sidebar-bg: #1c1c1c;
+	--rasmo-intelligence-bg: #141414;
+	--rasmo-intelligence-glow-1: hsla(0, 0%, 100%, 0.18);
+	--rasmo-intelligence-glow-2: hsla(0, 0%, 100%, 0.12);
+	--rasmo-intelligence-glow-3: hsla(0, 0%, 96%, 0.09);
+	--rasmo-intelligence-glow-4: hsla(0, 0%, 90%, 0.07);
+	--rasmo-intelligence-glow-blur-opacity: 0.55;
+
+	--rasmo-color-link: hsl(0, 0%, 88%);
+	--rasmo-color-brand: hsl(0, 0%, 82%);
+	--rasmo-color-brand-2: hsl(0, 0%, 90%);
+	--rasmo-color-brand-3: hsl(0, 0%, 74%);
+	--rasmo-color-brand-soft: hsl(0, 0%, 66%);
+	--rasmo-color-brand-deep: hsl(0, 0%, 58%);
+	--rasmo-color-purple: hsl(0, 0%, 72%);
+	--rasmo-color-amber: hsl(39, 88%, 60%);
+	--rasmo-color-green: hsl(151, 55%, 55%);
+	--rasmo-color-red: hsl(0, 80%, 66%);
+	--rasmo-color-slate: hsl(0, 0%, 68%);
+	--rasmo-color-surface-hover: hsla(0, 0%, 100%, 0.08);
+	--rasmo-color-surface-accent: #262626;
+	--rasmo-color-warning-soft: hsla(45, 90%, 60%, 0.12);
+	--rasmo-color-overlay-light: hsla(0, 0%, 0%, 0.55);
+	--rasmo-color-primary-soft: hsla(0, 0%, 100%, 0.14);
+	--rasmo-color-danger-soft: hsla(0, 82%, 66%, 0.25);
+
+	--rasmo-status-red: hsl(0, 84%, 65%);
+	--rasmo-status-orange: hsl(21, 90%, 60%);
+	--rasmo-status-amber: hsl(38, 92%, 58%);
+	--rasmo-status-lime: hsl(82, 78%, 55%);
+	--rasmo-status-emerald: hsl(158, 64%, 50%);
+	--rasmo-status-cyan: hsl(190, 94%, 50%);
+	--rasmo-status-blue: hsl(217, 91%, 66%);
+	--rasmo-status-indigo: hsl(239, 84%, 72%);
+	--rasmo-status-violet: hsl(262, 83%, 72%);
+	--rasmo-status-fuchsia: hsl(292, 84%, 66%);
+	--rasmo-status-rose: hsl(346, 89%, 64%);
+	--rasmo-status-slate: hsl(215, 20%, 68%);
+	--rasmo-status-zinc: hsl(240, 4%, 64%);
+	--rasmo-status-black: hsl(0, 0%, 10%);
+	--rasmo-status-white: hsl(0, 0%, 100%);
+	--rasmo-status-brown: hsl(26, 78%, 40%);
+	--rasmo-status-maroon: hsl(336, 69%, 40%);
+	--rasmo-status-forest: hsl(141, 60%, 35%);
+	--rasmo-status-navy: hsl(220, 63%, 45%);
+	--rasmo-status-purple-900: hsl(267, 67%, 55%);
+
+	--rasmo-titlebar-bg: hsl(0, 0%, 22%);
+	--rasmo-titlebar-border: hsla(0, 0%, 100%, 0.15);
+	--rasmo-titlebar-text: hsl(0, 0%, 100%);
+	--rasmo-titlebar-text-muted: hsla(0, 0%, 100%, 0.77);
+	--rasmo-titlebar-hover: hsla(0, 0%, 100%, 0.1);
+	--rasmo-titlebar-active: hsl(0, 0%, 17%);
+	--rasmo-titlebar-tab-border: hsla(0, 0%, 100%, 0.1);
+	--rasmo-titlebar-tab-hover: hsla(0, 0%, 100%, 0.05);
+	--rasmo-titlebar-tab-close-hover: hsla(0, 0%, 100%, 0.2);
+	--rasmo-titlebar-close-hover: hsl(354, 82%, 49%);
+	--rasmo-titlebar-menu-bg: hsl(0, 0%, 17%);
+	--rasmo-titlebar-menu-hover: hsl(0, 0%, 22%);
+
+	--rasmo-toast-bg: #242424;
+	--rasmo-toast-text: hsl(0, 0%, 98%);
+	--rasmo-toast-muted: hsl(0, 0%, 70%);
+	--rasmo-toast-circle-bg: hsl(0, 0%, 60%);
+	--rasmo-toast-close-hover: hsla(0, 0%, 100%, 0.12);
+	--rasmo-toast-action-bg: hsla(0, 0%, 100%, 0.2);
+	--rasmo-toast-action-border: hsla(0, 0%, 100%, 0.4);
+
+	--rasmo-color-sticky: hsl(330, 80%, 60%);
+
+	--rasmo-drop-shadow-1: drop-shadow(0 6px 14px hsla(0, 0%, 0%, 0.45));
+	--rasmo-text-shadow-1: 0 1px 2px hsla(0, 0%, 0%, 0.6);
+	--rasmo-shadow-menu: 0 4px 6px -1px hsla(0, 0%, 0%, 0.4), 0 2px 4px -1px hsla(0, 0%, 0%, 0.3);
+	--rasmo-shadow-thumb: 0 1px 2px hsla(0, 0%, 0%, 0.6);
+
+	--rasmo-login-bg-1: #141414;
+	--rasmo-login-bg-2: #1a1a1a;
+	--rasmo-login-bg-3: #181818;
+	--rasmo-login-panel-1: #222222;
+	--rasmo-login-panel-2: #2e2e2e;
+	--rasmo-login-input-border: #333333;
+	--rasmo-login-input-focus: #555555;
+	--rasmo-login-input-dash: #3a3a3a;
+
+	--rasmo-color-text: hsl(0, 0%, 96%);
+	--rasmo-color-text-0: hsl(0, 0%, 94%);
+	--rasmo-color-text-1: hsl(0, 0%, 82%);
+	--rasmo-color-text-muted: hsl(0, 0%, 62%);
+	--rasmo-color-text-shadow: #181818;
+	--rasmo-color-text-highlight: hsl(52, 100%, 41%);
+	--rasmo-color-text-highlight-p3: color(display-p3 0.8078 0.6225 0.0312);
+
+	--rasmo-md-code-bg: #1f1f1f;
+	--rasmo-md-code-border: #333333;
+	--rasmo-md-code-text: hsl(0, 0%, 92%);
+	--rasmo-md-code-comment: hsl(0, 0%, 58%);
+	--rasmo-md-code-keyword: hsl(0, 0%, 88%);
+	--rasmo-md-code-string: hsl(151, 55%, 55%);
+	--rasmo-md-code-number: hsl(0, 0%, 78%);
+	--rasmo-md-code-title: hsl(39, 88%, 60%);
+	--rasmo-md-code-symbol: hsl(0, 0%, 72%);
+	--rasmo-md-code-inline-bg: #2a2a2a;
+	--rasmo-md-code-inline-text: hsl(0, 0%, 92%);
+	--rasmo-md-blockquote-bg: #222222;
+	--rasmo-md-blockquote-border: hsl(0, 0%, 70%);
+
+	--rasmo-color-primary: hsl(0, 0%, 88%);
+	--rasmo-color-success: hsl(123, 38%, 57%);
+	--rasmo-color-info: hsl(0, 0%, 78%);
+	--rasmo-color-warning: hsl(36, 100%, 57%);
+	--rasmo-color-danger: hsl(0, 82%, 66%);
+
+	--rasmo-shadow-1:
+		0px 1px 2px hsl(0, 0%, 0%, 16.1%), 0px 1px 3px hsl(0, 0%, 0%, 22%),
+		inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+	--rasmo-shadow-2:
+		0px 1px 3px hsl(0, 0%, 0%, 66.6%), 0px 2px 6px hsl(0, 0%, 0%, 33%),
+		inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+	--rasmo-shadow-3:
+		0px 1px 3px hsl(0, 0%, 0%, 50%), 0px 2px 12px hsl(0, 0%, 0%, 50%),
+		inset 0px 0px 0px 1px var(--rasmo-color-surface-contrast);
+	--rasmo-shadow-4: var(--rasmo-shadow-3);
+
+	--rasmo-tl-color-selection-fill: hsla(0, 0%, 100%, 0.12);
+	--rasmo-tl-color-brush-fill: hsl(0, 0%, 71%, 5.1%);
+	--rasmo-tl-color-brush-stroke: hsl(0, 0%, 71%, 25.1%);
+	--rasmo-tl-color-grid: hsl(0, 0%, 40%);
+	--rasmo-tl-color-snap: var(--rasmo-color-green);
+
+	--rasmo-tl-color-low-border: #1a1a1a;
+	--rasmo-tl-color-culled: #2a2a2a;
+	--rasmo-tl-color-muted-none: hsl(0, 0%, 100%, 0%);
+	--rasmo-tl-color-muted-0: hsl(0, 0%, 100%, 2%);
+	--rasmo-tl-color-muted-1: hsl(0, 0%, 100%, 10%);
+	--rasmo-tl-color-muted-2: hsl(0, 0%, 100%, 5%);
+	--rasmo-tl-color-hint: hsl(0, 0%, 100%, 7%);
+
+	--rasmo-tl-color-panel-overlay: hsla(0, 0%, 18%, 0.82);
+	--rasmo-tl-color-panel-transparent: hsla(0, 0%, 13%, 0%);
+
+	--rasmo-tl-color-selected: hsl(0, 0%, 88%);
+	--rasmo-tl-color-focus: hsl(0, 0%, 92%);
+	--rasmo-tl-color-tooltip: hsla(0, 0%, 100%, 1);
+}
+
+.tl-theme__dark {
+	--tl-color-snap: var(--rasmo-tl-color-snap);
+}
+
+.rasmo-md {
+	color: inherit;
+	font-size: 14px;
+	line-height: 1.6;
+	white-space: normal;
+}
+
+.rasmo-md > * {
+	margin: 0;
+}
+
+.rasmo-md > * + * {
+	margin-top: 8px;
+}
+
+.rasmo-md a {
+	color: var(--rasmo-color-primary);
+	text-decoration: underline;
+	word-break: break-word;
+}
+
+.rasmo-md--inverse a {
+	color: var(--rasmo-color-surface-contrast);
+}
+
+.rasmo-md ul,
+.rasmo-md ol {
+	margin: 6px 0 6px 18px;
+	padding: 0;
+}
+
+.rasmo-md li {
+	margin: 4px 0;
+}
+
+.rasmo-md table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.rasmo-md th,
+.rasmo-md td {
+	border: 1px solid var(--rasmo-color-border);
+	padding: 6px 8px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.rasmo-md blockquote {
+	margin: 6px 0;
+	padding: 8px 10px;
+	background: var(--rasmo-md-blockquote-bg);
+	border-left: 3px solid var(--rasmo-md-blockquote-border);
+	border-radius: 8px;
+}
+
+.rasmo-md-inline {
+	background: var(--rasmo-md-code-inline-bg);
+	color: var(--rasmo-md-code-inline-text);
+	padding: 2px 6px;
+	border-radius: 6px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 12px;
+}
+
+.rasmo-md-codeblock {
+	position: relative;
+	background: var(--rasmo-md-code-bg);
+	border: 1px solid var(--rasmo-md-code-border);
+	border-radius: 12px;
+	padding: 36px 12px 12px;
+	overflow: hidden;
+}
+
+.rasmo-md-codecopy {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+
+.rasmo-md-pre {
+	margin: 0;
+	overflow: auto;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 12.5px;
+	line-height: 1.6;
+	color: var(--rasmo-md-code-text);
+}
+
+.rasmo-md-pre code {
+	background: transparent;
+	color: inherit;
+}
+
+.rasmo-md .hljs {
+	color: var(--rasmo-md-code-text);
+}
+
+.rasmo-md .hljs-comment,
+.rasmo-md .hljs-quote {
+	color: var(--rasmo-md-code-comment);
+}
+
+.rasmo-md .hljs-keyword,
+.rasmo-md .hljs-selector-tag,
+.rasmo-md .hljs-literal,
+.rasmo-md .hljs-section,
+.rasmo-md .hljs-link {
+	color: var(--rasmo-md-code-keyword);
+}
+
+.rasmo-md .hljs-string,
+.rasmo-md .hljs-title,
+.rasmo-md .hljs-name,
+.rasmo-md .hljs-type,
+.rasmo-md .hljs-attribute,
+.rasmo-md .hljs-symbol,
+.rasmo-md .hljs-bullet,
+.rasmo-md .hljs-addition,
+.rasmo-md .hljs-template-tag,
+.rasmo-md .hljs-template-variable {
+	color: var(--rasmo-md-code-string);
+}
+
+.rasmo-md .hljs-number,
+.rasmo-md .hljs-variable,
+.rasmo-md .hljs-variable.constant_ {
+	color: var(--rasmo-md-code-number);
+}
+
+.rasmo-md .hljs-function,
+.rasmo-md .hljs-title.function_,
+.rasmo-md .hljs-title.class_ {
+	color: var(--rasmo-md-code-title);
+}
+
+.rasmo-md .hljs-attr,
+.rasmo-md .hljs-built_in,
+.rasmo-md .hljs-meta {
+	color: var(--rasmo-md-code-symbol);
+}
+
+.katex {
+	color: var(--rasmo-color-text);
+}
+
+.katex-display {
+	margin: 8px 0;
+	overflow-x: auto;
+}
+
+/* Shared grainy-gradient noise overlay (Intelligence + All Boards) */
+.rasmo-grain-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: var(--rasmo-grain-opacity);
+	mix-blend-mode: soft-light;
+	background-repeat: repeat;
+	background-size: var(--rasmo-noise-size) var(--rasmo-noise-size);
+	filter: contrast(var(--rasmo-grain-contrast)) brightness(var(--rasmo-grain-brightness));
+	transform: translateZ(0);
+}
+
+:root[data-theme='dark'] .rasmo-grain-layer {
+	mix-blend-mode: overlay;
+}

@@ -1,0 +1,22 @@
+:root {
+  --font-vazir: 'Vazirmatn', sans-serif;
+}
+
+body, button, input, textarea, select {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.title-bar {
+  font-family: 'Vazirmatn', sans-serif !important;
+}
+
+.tl-container {
+  --tl-color-selection-stroke: var(--rasmo-color-primary);
+  --tl-color-selected: var(--rasmo-color-primary);
+}
+
+.tl-note__container .tl-text-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
